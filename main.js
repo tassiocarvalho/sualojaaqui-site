@@ -10,11 +10,13 @@ const config = window.SUALOJA_SITE ?? {};
 
 // 1. Canal de contato
 const contato = config.contato ?? {};
+const formulario = String(contato.formulario ?? '').trim();
 const mensagem = contato.mensagem ?? '';
 const whatsapp = String(contato.whatsapp ?? '').replace(/\D/g, '');
 const email = String(contato.email ?? '').trim();
 let destino = null;
-if (whatsapp) destino = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`;
+if (formulario) destino = formulario;
+else if (whatsapp) destino = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`;
 else if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && !email.endsWith('.example')) {
   destino = `mailto:${email}?subject=${encodeURIComponent('Demonstração do SuaLojaAqui')}&body=${encodeURIComponent(mensagem)}`;
 }
@@ -23,7 +25,7 @@ if (destino) {
     link.href = destino;
     link.removeAttribute('aria-disabled');
     link.removeAttribute('role');
-    if (whatsapp) {
+    if (formulario || whatsapp) {
       link.target = '_blank';
       link.rel = 'noopener';
     }
