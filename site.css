@@ -1,0 +1,149 @@
+/* O que é só deste site. O sistema visual (grade, tipos, botões, cartões) vem de assets/. */
+
+/* Logo do próprio sistema na barra e no rodapé */
+.brand-logo { width: 28px; height: 28px; border-radius: 7px; flex: none; }
+.nav__logo { gap: var(--s-3); }
+
+/* ── Ritmo: cada seção tem a altura do seu conteúdo ─────────────────────────────────────────────
+   O kit põe cada seção numa ou duas telas inteiras; no celular e no tablet isso criava vãos grandes.
+   Aqui o respiro é fixo: 64 px em cima e embaixo (48 no celular), e a âncora para sob a barra fixa. */
+html:root { scroll-padding-top: var(--nav); --sec-pad: 64px; }
+@media (max-width: 639px) { html:root { --sec-pad: 48px; } }
+html[data-type] main > section.section:not(.is-live),
+html[data-type] footer.closing {
+  height: auto; min-height: 0;
+  padding-top: var(--sec-pad); padding-bottom: var(--sec-pad);
+}
+html[data-type] footer.closing { padding-bottom: calc(var(--sec-pad) + var(--bar, 0px)); }
+html[data-type] main > section.section:not(.is-live) > .wrap { height: auto; }
+html[data-type] main > section.section + section.section:not(.is-live) { padding-top: calc(var(--sec-pad) * 2); }
+/* do texto da seção ao conteúdo */
+.section-head + .grid { margin-top: var(--s-7); }
+@media (max-width: 639px) { .section-head + .grid { margin-top: var(--s-6); } }
+
+/* ── Primeira dobra ─────────────────────────────────────────────────────────────────────────── */
+html[data-type] main > .hero.hero--caixa {
+  height: auto; min-height: 0;
+  padding-top: calc(var(--nav) + 48px); padding-bottom: var(--sec-pad);
+}
+.hero--caixa .hero-text { display: block; height: auto; }
+.hero__cabeca { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter, 24px); align-items: start; }
+.hero__acao { padding-top: 38px; }   /* o texto começa na altura do título, abaixo da linha de público */
+.hero__titulo { grid-column: 1 / span 7; }
+.hero__acao { grid-column: 8 / -1; }
+.hero--caixa h1 { font-size: clamp(38px, 4.4vw, 64px); line-height: 1.04; margin: var(--s-4) 0 0; max-width: 15ch; }
+.hero--caixa .hero__lead { font-size: 18px; line-height: 1.55; max-width: 44ch; margin: 0; }
+.hero--caixa .btn-row { margin-top: var(--s-5); }
+.previa-aviso { margin: var(--s-3) 0 0; font-size: 14px; color: var(--muted); }
+
+/* A tela do caixa: um quadro com contorno fino e sombra em camadas, a barra de situação embaixo */
+.hero__tela {
+  margin: var(--s-7) 0 0; border-radius: var(--r-lg); overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 1px rgb(20 32 30 / 0.09), 0 1px 2px rgb(20 32 30 / 0.05), 0 4px 10px rgb(20 32 30 / 0.05), 0 16px 32px rgb(20 32 30 / 0.06);
+}
+.hero__tela img { display: block; width: 100%; height: auto; }
+.hero__estado {
+  display: flex; align-items: center; gap: var(--s-3); padding: 10px var(--s-5);
+  border-top: 1px solid rgb(20 32 30 / 0.09); font-size: 14px; line-height: 1.4; color: var(--muted);
+}
+.hero__estado strong { font-weight: 500; color: #9a3f06; }
+.hero__offline { width: 8px; height: 8px; border-radius: 50%; background: #d9480f; flex: none; }
+
+/* Tablet: o título e a ação um sob o outro; a tela do caixa no formato de celular, sem esticar */
+@media (max-width: 1023px) {
+  .hero__titulo, .hero__acao { grid-column: 1 / -1; }
+  .hero__acao { margin-top: var(--s-5); padding-top: 0; }
+  .hero--caixa h1 { max-width: 18ch; }
+  .hero__tela { max-width: 560px; }
+}
+/* Celular: o texto mais enxuto para a tela do caixa aparecer cedo */
+@media (max-width: 639px) {
+  html[data-type] main > .hero.hero--caixa { padding-top: calc(var(--nav) + 24px); padding-bottom: var(--sec-pad); }
+  .hero__kicker { font-size: 13px; }
+  .hero--caixa h1 { font-size: clamp(30px, 8.6vw, 36px); margin-top: var(--s-3); }
+  .hero__acao { margin-top: var(--s-4); }
+  .hero--caixa .hero__lead { font-size: 16px; }
+  .hero--caixa .btn-row { margin-top: var(--s-4); }
+  .hero__tela { margin-top: var(--s-6); }
+  .hero__estado { padding: 8px var(--s-4); font-size: 13px; }
+  .hero__estado-mais { display: none; }
+}
+
+/* ── Uma captura que amplia: o botão ocupa o lugar da imagem ────────────────────────────────── */
+.shot {
+  display: block; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; background: none;
+  color: inherit; font: inherit; cursor: zoom-in; position: relative; overflow: hidden; border-radius: inherit;
+}
+.shot > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.shot:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+:is(.frame, .panel) > .shot { position: absolute; inset: 0; z-index: 0; }
+
+/* Telas nos cartões e na gestão: a largura inteira à vista, cortada só pela base */
+#recursos .panel { --p-h: 320px; background: var(--surface); }
+#recursos .panel > .shot,
+#gestao .frame--split > .shot {
+  inset: var(--s-6) var(--s-6) 0; width: auto; height: auto;
+  border-radius: var(--r-md) var(--r-md) 0 0; box-shadow: 0 0 0 1px rgb(20 32 30 / 0.09); background: #fff;
+}
+#recursos .panel > .shot > img,
+#gestao .frame--split > .shot > img { width: 100%; height: auto; object-fit: initial; }
+#gestao .frame--split { background: var(--surface); }
+/* Tablet: um cartão por linha, para a tela não encolher demais */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #recursos .recursos__grade > .span-6 { grid-column: 1 / -1; }
+  #recursos .panel { --p-h: 360px; }
+}
+@media (max-width: 639px) {
+  #recursos .panel { --p-h: 200px; }
+  #recursos .panel > .shot, #gestao .frame--split > .shot { inset: var(--s-4) var(--s-4) 0; }
+}
+
+/* ── Rotina ─────────────────────────────────────────────────────────────────────────────────── */
+/* Passos parados (celular, tablet, movimento reduzido): a captura dentro do botão segue o momento */
+[data-moment="pinned-chapters"] .mo-pc__visual { background: var(--surface); }
+[data-moment="pinned-chapters"] .mo-pc__visual > .shot > img { aspect-ratio: 4 / 3; }
+[data-moment="pinned-chapters"].is-live .mo-pc__visual > .shot { position: absolute; inset: 0; }
+[data-moment="pinned-chapters"].is-live .mo-pc__visual > .shot > img { aspect-ratio: auto; }
+@media (min-width: 640px) {
+  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual > .shot > img { max-height: 30svh; }
+}
+@media (max-width: 639px) {
+  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual > .shot > img { aspect-ratio: 4 / 3; max-height: none; }
+}
+/* Com a rolagem: o título e a primeira tela no alto, sem o vão de meia tela acima deles */
+html[data-type] main > #rotina.is-live > .mo-pc__grid { flex: none; height: 100vh; height: 100svh; align-content: start; padding-top: calc(var(--nav) + 56px); }
+
+/* ── Gestão ─────────────────────────────────────────────────────────────────────────────────── */
+.gestao__texto > * + * { margin-top: var(--s-5); }
+.fatos { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: grid; gap: var(--s-3); }
+.fatos li { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+@media (max-width: 1023px) { #gestao .frame--split { margin-top: var(--s-6); } }
+
+/* ── Contato em prévia: o botão final indisponível, com o aviso junto ───────────────────────── */
+.btn[aria-disabled="true"] { background: #8fb3ae; border-color: transparent; color: #fff; cursor: not-allowed; pointer-events: none; }
+.previa { margin: var(--s-4) 0 0; font-size: 15px; color: var(--muted); max-width: 62ch; }
+
+/* Telas muito estreitas (320 px): o botão grande do fim quebra a linha em vez de alargar a página */
+@media (max-width: 359px) {
+  .closing .btn--xl { white-space: normal; text-align: left; padding-inline: var(--s-4); }
+  .closing .wrap > * { min-width: 0; }
+}
+
+/* ── A tela ampliada ────────────────────────────────────────────────────────────────────────── */
+.ampliar {
+  width: min(100vw - 32px, 1240px); max-height: calc(100svh - 32px); padding: var(--s-4); border: 0;
+  border-radius: var(--r-lg); background: var(--bg); color: var(--ink); overscroll-behavior: contain;
+}
+.ampliar::backdrop { background: rgb(20 32 30 / 0.72); }
+.ampliar form { display: flex; justify-content: flex-end; margin-bottom: var(--s-3); }
+.ampliar__tela { overflow: auto; max-height: calc(100svh - 140px); border-radius: var(--r-md); overscroll-behavior: contain; }
+.ampliar__tela img { display: block; width: 100%; height: auto; max-height: calc(100svh - 140px); object-fit: contain; }
+/* No celular a tela aparece no tamanho real: arraste para os lados para ler os detalhes */
+@media (max-width: 639px) {
+  .ampliar { padding: var(--s-3); }
+  .ampliar__tela img { width: auto; max-width: none; max-height: none; }
+}
+
+/* ── Toque e títulos (revisão web-design-guidelines) ─────────────────────────────────────────── */
+:is(a, button, .shot) { touch-action: manipulation; -webkit-tap-highlight-color: rgb(15 118 110 / 0.12); }
+h2 { text-wrap: balance; }

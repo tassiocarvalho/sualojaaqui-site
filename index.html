@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SuaLojaAqui: PDV para mercadinho, mercearia e padaria que vende sem conexão</title>
+<meta name="description" content="PDV não fiscal para comércio de balcão: caixa com leitor e balança, estoque com aviso de reposição, fiado, compras pelo XML da nota do fornecedor e fluxo de caixa. Se a conexão cai, a venda fica salva no aparelho.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="SuaLojaAqui">
+<meta property="og:title" content="SuaLojaAqui: seu caixa continua vendendo quando a conexão cai">
+<meta property="og:description" content="Caixa, estoque, fiado, compras e fluxo de caixa num sistema só, para mercadinho, mercearia, padaria e comércio de balcão.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="750">
+<meta property="og:image:alt" content="Tela do caixa do SuaLojaAqui com cinco produtos no carrinho, o total a pagar e o botão Finalizar venda">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f8f7">
+<!-- link canônico, og:url e o endereço absoluto do og:image: main.js preenche a partir de config.js (dominio).
+     Pendente: o domínio ainda não foi definido. Ao publicar, troque também os metadados acima por URLs absolutas
+     (as redes sociais leem o HTML sem rodar scripts). -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..500&family=Funnel+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f7f8f7; --p-surface: #eef2f1; --p-ink: #14201e; --p-muted: #5b6361;
+  --p-accent: #0f766e; --p-accent-ink: #f7f8f7; --p-action: #0f766e; --p-action-ink: #f7f8f7;
+  --p-inv-bg: #14201e; --p-inv-surface: #212d2a; --p-inv-ink: #f7f8f7; --p-inv-muted: #989e9d;
+  --p-inv-accent: #0f766e; --p-inv-accent-ink: #f7f8f7; --p-inv-action: #0f766e; --p-inv-action-ink: #f7f8f7;
+  --font-display: "Funnel Display", "Segoe UI", system-ui, sans-serif;
+  --font-text: "Funnel Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+</head>
+<body>
+<!-- type: software
+     deal: hero split (trocado na revisão pelo hero empilhado do tipo "product": o título e a ação em cima, o caixa
+           inteiro embaixo, para a captura mostrar o que foi vendido, o total e onde se finaliza), nav nav-centre,
+           close close-type, footer footer-columns, rhythm space, buttons solid, mark: o logo do próprio sistema.
+     paleta: as cores do sistema (teal #0f766e sobre neutro claro); tipo funnel (Funnel Display / Funnel Sans).
+     referência (inspiração, CLAUDE.md): awesome-design-md/shopify, trilha clara: texto no espaço livre acima da tela,
+           o produto num quadro com contorno fino e sombra em camadas, seções com 64 a 128 px de respiro.
+     moments: pinned-chapters em #rotina (a venda, a baixa no estoque e o pedido de compra, um passo por vez).
+     revisão: as seções têm a altura do conteúdo (no celular e no tablet a regra de uma tela por seção criava vãos). -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top" translate="no"><img class="brand-logo" src="favicon.svg" alt="" width="28" height="28">SuaLojaAqui</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#rotina">Rotina</a></div>
+      <div class="nav__item"><a class="nav__link" href="#recursos">Recursos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#gestao">Gestão</a></div>
+      <div class="nav__item"><a class="nav__link" href="#perguntas">Perguntas</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#contact" data-contato>Solicitar demonstração</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--caixa" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__cabeca">
+        <div class="hero__titulo">
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>PDV para mercadinho, mercearia, padaria e comércio de balcão</p>
+          <h1 id="hero-h">Seu caixa continua vendendo quando a conexão cai</h1>
+        </div>
+        <div class="hero__acao">
+          <p class="hero__lead">Caixa, estoque, fiado e compras no mesmo sistema. Sem conexão, a venda fica salva no aparelho e é enviada quando ele volta a falar com o sistema.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#contact" data-contato>Solicitar demonstração</a>
+            <a class="btn btn--secondary" href="#rotina">Ver uma venda passo a passo</a>
+          </div>
+          <p class="previa-aviso" data-previa>Prévia: o pedido de demonstração ainda não está disponível.</p>
+        </div>
+      </div>
+      <figure class="hero__tela" data-enter-media>
+        <picture>
+          <source media="(min-width: 1024px)" srcset="img/caixa-1280.webp 1280w, img/caixa-2360.webp 2360w" sizes="min(100vw - 160px, 1280px)" width="2360" height="802">
+          <img src="img/caixa-celular-520.webp" srcset="img/caixa-celular-520.webp 520w, img/caixa-celular-860.webp 860w" sizes="(max-width: 639px) calc(100vw - 48px), 560px" width="860" height="840" alt="Tela do caixa do SuaLojaAqui com cinco produtos no carrinho (arroz, feijão, macarrão, açúcar e café), o total a pagar de R$&nbsp;74,56 e o botão Finalizar venda" fetchpriority="high">
+        </picture>
+        <!-- a barra de situação do caixa, como ela aparece no rodapé do sistema sem conexão -->
+        <div class="hero__estado"><span class="hero__offline" aria-hidden="true"></span><span><strong>Offline: vendendo neste computador.</strong> <span class="hero__estado-mais">A venda fica salva e é enviada quando a conexão volta.</span></span></div>
+      </figure>
+    </div></div>
+  </section>
+
+  <section class="section" id="rotina" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="rotina-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="rotina-h">Uma venda, do caixa ao pedido de compra</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>1. Você passa a venda no caixa</h3>
+            <p>Bipe o código, pese pela etiqueta da balança e receba em dinheiro, PIX, cartão, vale ou fiado, com uma tecla para cada forma de pagamento.</p>
+            <figure class="mo-pc__visual"><button class="shot" type="button" data-ampliar="img/pagamento-672.webp" data-w="672" data-h="537" aria-label="Ampliar a tela de pagamento"><img src="img/pagamento-672.webp" alt="Janela de pagamento do caixa com dinheiro, PIX, cartões, vales e fiado, cada um com sua tecla, e o total da venda" width="672" height="537" loading="lazy"></button></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>2. O estoque é atualizado no registro</h3>
+            <p>Com o caixa conectado, cada item sai do estoque quando a venda é registrada, inclusive os itens de um kit. A venda feita sem conexão baixa o estoque ao sincronizar.</p>
+            <figure class="mo-pc__visual"><button class="shot" type="button" data-ampliar="img/painel-1184.webp" data-w="1184" data-h="844" aria-label="Ampliar o painel"><img src="img/painel-800.webp" srcset="img/painel-800.webp 800w, img/painel-1184.webp 1184w" sizes="(max-width: 1023px) 100vw, 628px" alt="Painel com o vendido no dia, os produtos que precisam de reposição e as últimas saídas por venda" width="800" height="570" loading="lazy"></button></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>3. A lista de compras se monta sozinha</h3>
+            <p>Quando um produto chega ao ponto de pedido, a solicitação de compra aparece com a quantidade sugerida, pronta para imprimir.</p>
+            <figure class="mo-pc__visual"><button class="shot" type="button" data-ampliar="img/pedidos-744.webp" data-w="744" data-h="544" aria-label="Ampliar as solicitações de pedido"><img src="img/pedidos-744.webp" alt="Solicitações de pedido pendentes, com a quantidade a pedir e o saldo atual de cada produto" width="744" height="544" loading="lazy"></button></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="recursos" aria-labelledby="recursos-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="recursos-h">O que o sistema resolve no balcão. <span class="muted">Do caixa sem conexão à nota do fornecedor.</span></h2>
+      </div>
+      <div class="grid recursos__grade">
+        <article class="card card--row card--open span-6">
+          <h3>Continua vendendo sem conexão</h3>
+          <p>Se o caixa perde a comunicação com o sistema, ele avisa, guarda a venda no aparelho e a envia sozinho quando a comunicação volta.</p>
+          <div class="panel"><button class="shot" type="button" data-ampliar="img/offline-760.webp" data-w="760" data-h="450" aria-label="Ampliar o aviso de venda salva sem conexão"><img class="frame__img" src="img/offline-760.webp" alt="Aviso do caixa: Sem conexão, venda salva neste computador. Ela será enviada sozinha quando a internet voltar." width="760" height="450" loading="lazy"></button></div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Confere o fechamento do caixa</h3>
+          <p>Você digita o dinheiro contado e o sistema mostra o esperado na gaveta, a falta ou a sobra e o total de cada forma de pagamento.</p>
+          <div class="panel"><button class="shot" type="button" data-ampliar="img/fechamento-672.webp" data-w="672" data-h="454" aria-label="Ampliar o fechamento do caixa"><img class="frame__img" src="img/fechamento-672.webp" alt="Janela Fechar caixa com as vendas por forma de pagamento, R$&nbsp;180 contados na gaveta e a falta calculada" width="672" height="454" loading="lazy"></button></div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Organiza o fiado e as trocas</h3>
+          <p>Fiado em até 12&nbsp;parcelas com limite por cliente. Recebimento, devolução e vale-troca são feitos no próprio caixa.</p>
+          <div class="panel"><button class="shot" type="button" data-ampliar="img/fiado-672.webp" data-w="672" data-h="548" aria-label="Ampliar o pagamento no fiado"><img class="frame__img" src="img/fiado-672.webp" alt="Pagamento no fiado com o limite do cliente, o valor em aberto, o disponível e a escolha das parcelas" width="672" height="548" loading="lazy"></button></div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Lança a compra pelo XML da nota</h3>
+          <p>Importe o XML da NF-e que o fornecedor emitiu: os itens entram no estoque e o custo de cada produto é atualizado.</p>
+          <div class="panel"><button class="shot" type="button" data-ampliar="img/nota-xml-960.webp" data-w="960" data-h="460" aria-label="Ampliar a nota de entrada"><img class="frame__img" src="img/nota-xml-960.webp" alt="Itens de uma nota de entrada importada do XML, com conversão de caixa, custo por unidade, frete e conferência do total da nota" width="960" height="460" loading="lazy"></button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gestao" aria-labelledby="gestao-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 gestao__texto">
+          <h2 id="gestao-h">Contas a pagar, fluxo de caixa e resultado do mês</h2>
+          <p class="t-lead">Veja o que entrou, o que vai entrar dos cartões e do fiado e as contas que vencem. O resultado do mês soma vendas, custo da mercadoria, taxas, perdas e despesas.</p>
+          <ul class="fatos">
+            <li>Cartão no dia em que cai, já sem a taxa</li>
+            <li>Contas fixas e parceladas, com aviso das vencidas</li>
+            <li>Planilha para o Excel em um clique</li>
+          </ul>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <button class="shot" type="button" data-ampliar="img/fluxo-960.webp" data-w="960" data-h="800" aria-label="Ampliar o fluxo de caixa"><img class="frame__img" src="img/fluxo-960.webp" alt="Fluxo de caixa com o que entrou, saiu e vai entrar, contas vencidas e o gráfico dia a dia" width="960" height="800" loading="lazy"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="perguntas" aria-labelledby="perguntas-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 section-head">
+          <h2 id="perguntas-h">Perguntas antes de contratar</h2>
+          <p>O que dá para confirmar agora e o que depende do seu computador e dos seus equipamentos.</p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Funciona no computador da loja?</h3><p>Sim. O aplicativo roda no Windows&nbsp;10 ou&nbsp;11 de 64 bits, com 4&nbsp;GB de memória, e já traz o banco de dados. Outros computadores, tablets e celulares da mesma rede usam pelo navegador.</p></div>
+          <div class="faq__item"><h3>E se a internet cair?</h3><p>O computador onde o sistema está instalado continua vendendo, porque não depende de internet. Nos outros aparelhos, a venda fica salva e é enviada quando eles voltam a falar com esse computador. O aparelho precisa ter entrado no sistema antes da queda.</p></div>
+          <div class="faq__item"><h3>Funciona com o meu leitor, impressora e balança?</h3><p>Leitor: qualquer um USB que digite como teclado. Impressora: térmica de 80 ou 58&nbsp;mm, pelo driver do Windows ou pela rede, além de A4 e PDF. Balança: o caixa lê a etiqueta com código de barras que ela imprime, com peso ou preço. Teste o seu modelo na demonstração.</p></div>
+          <div class="faq__item"><h3>Como fica o backup?</h3><p>O aplicativo faz cópias criptografadas ao abrir, a cada 4&nbsp;horas e ao fechar. Com o Google Drive para computador instalado e conectado, elas vão para o Drive; sem ele, ficam numa pasta do próprio computador. Para restaurar, use a chave de recuperação mostrada na instalação.</p></div>
+          <div class="faq__item"><h3>Emite nota fiscal?</h3><p>Não. É um PDV não fiscal: não emite NFC-e, SAT nem NF-e. O XML que ele importa é o da nota de compra emitida pelo fornecedor.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Peça uma demonstração do caixa e do estoque</h2>
+        <p>Na demonstração, você vê o caixa, o estoque e a gestão funcionando e tira as dúvidas sobre o seu computador, impressora e balança.</p>
+      </div>
+      <!-- Na prévia (sem canal em config.js) o botão fica indisponível; main.js liga o link quando há canal. -->
+      <a class="btn btn--primary btn--xl btn--wide" data-contato data-contato-final aria-disabled="true" role="link">Solicitar demonstração<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <p class="previa" data-previa>Prévia: o pedido de demonstração ainda não está disponível. O canal de contato (WhatsApp ou e-mail) será informado aqui.</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top" translate="no"><img class="brand-logo" src="favicon.svg" alt="" width="28" height="28">SuaLojaAqui</a>
+          <p class="footer__lede">PDV não fiscal para lojas de balcão</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Rotina</h3><ul><li><a href="#rotina">Uma venda no caixa</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Recursos</h3><ul><li><a href="#recursos">Sem conexão</a></li><li><a href="#recursos">Fiado e trocas</a></li><li><a href="#recursos">Compras pelo XML</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Gestão</h3><ul><li><a href="#gestao">Fluxo de caixa</a></li><li><a href="#gestao">Contas a pagar</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Perguntas</h3><ul><li><a href="#perguntas">Antes de contratar</a></li><li><a href="#contact">Contato</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 SuaLojaAqui. Telas do próprio sistema, com dados de demonstração.</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Ação rápida">
+  <a class="btn btn--primary" href="#contact" data-contato>Solicitar demonstração</a>
+</nav>
+
+<dialog id="ampliar" class="ampliar" aria-label="Tela ampliada">
+  <form method="dialog"><button class="btn btn--secondary ampliar__fechar" type="submit">Fechar</button></form>
+  <div class="ampliar__tela"></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="main.js" type="module"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
